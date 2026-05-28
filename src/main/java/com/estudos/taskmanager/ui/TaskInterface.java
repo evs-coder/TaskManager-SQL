@@ -21,7 +21,6 @@ public class TaskInterface{
         while(opcao != 4){
             menuListar();
             exibirMenu();
-
             try{
                 opcao = Integer.parseInt(scanner.nextLine());
                 processarOpcao(opcao);
@@ -63,7 +62,6 @@ public class TaskInterface{
     private void menuAdicionar(){
         System.out.print("Digite a descricao da tarefa: ");
         String descricao = scanner.nextLine();
-
         service.registrarTarefa(descricao);
         System.out.println("Tarefa adicionada com sucesso!");
     }
@@ -71,7 +69,6 @@ public class TaskInterface{
     private void menuListar(){
         System.out.println("\n -------------- Minhas Tarefas --------------");
         var tarefas = service.listarTodas();
-
         for(Task t:tarefas){
             System.out.println(t);
         }
@@ -80,7 +77,6 @@ public class TaskInterface{
     private void menuConcluir(){
         System.out.print("Qual tarefa deseja concluir? ");
         String descricao = scanner.nextLine();
-
         service.concluirTarefa(descricao);
         System.out.println("Tarefa concluida com sucesso!");
     }
@@ -88,7 +84,6 @@ public class TaskInterface{
     private void menuRemover(){
         System.out.print("Qual tarefa deseja remover? ");
         String descricao = scanner.nextLine();
-
         service.removerTarefa(descricao);
         System.out.println("Tarefa removida com sucesso!");
     }

@@ -15,14 +15,11 @@ public class TaskService{
 
     public void registrarTarefa(String descricao){
         boolean jaExiste = repository.buscarTodas().stream().anyMatch(t -> t.getDescricao().trim().equalsIgnoreCase(descricao.trim()));
-
         if(jaExiste){
             throw new IllegalArgumentException("ERRO: Já existe uma tarefa com essa descricao!");
         }
-
         Task novaTarefa = new Task(descricao);
-
-        repository.salvar(novaTarefa);
+        repository.salvarSQL(novaTarefa);
     }
 
     public List<Task> listarTodas(){
@@ -31,7 +28,6 @@ public class TaskService{
 
     public void removerTarefa(String descricao){
         Task tarefa = repository.buscarTodas().stream().filter(t -> t.getDescricao().trim().equalsIgnoreCase(descricao.trim())).findFirst().orElse(null);
-
         if(tarefa != null){
             repository.remover(tarefa);
         } else{
@@ -41,10 +37,9 @@ public class TaskService{
 
     public void concluirTarefa(String descricao){
         Task tarefa = repository.buscarTodas().stream().filter(t -> t.getDescricao().trim().equalsIgnoreCase(descricao.trim())).findFirst().orElse(null);
-
         if(tarefa != null){
             tarefa.setConcluida(true);
-            repository.salvarCSV();
+            repository.atualizarStatus(tarefa);
         } else{
             throw new IllegalArgumentException("ERRO: A tarefa descrita não existe.");
         }
